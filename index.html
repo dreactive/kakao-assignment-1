@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Todo App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+      
+      <h1>Todo List</h1> <!-- 직접 수정한 부분. [Todo List 제목 위치 변경하기] -->
+        <div class="weekly-container">
+            <div class="date-navigation">
+                <button id="prev-date-btn">&lt;</button>
+                <h2 id="current-date-display">2026. 05</h2>
+                <button id="next-date-btn">&gt;</button>
+            </div>
+            
+            <div id="weekly-calendar" class="weekly-calendar">
+                </div>
+        </div>
+
+        
+        <div class="input-container">
+            <input type="text" id="todo-input" placeholder="할 일을 입력하세요..." autocomplete="off">
+            <button id="add-btn">추가</button>
+        </div>
+
+        <div class="tab-container">
+            <button class="tab-btn active" data-filter="all">전체</button>
+            <button class="tab-btn" data-filter="active">진행 중</button>
+            <button class="tab-btn" data-filter="completed">완료</button>
+        </div>
+
+        <ul id="todo-list"></ul>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

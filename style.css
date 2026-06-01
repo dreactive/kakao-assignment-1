@@ -1,0 +1,308 @@
+/* 전체 기본 스타일 초기화 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* 메인 컨테이너 */
+.container {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 480px; /* 주간 뷰 배치를 위해 가로폭을 살짝 확장 */
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+/* 주간 뷰 컨테이너 */
+.weekly-container {
+  background-color: #f8f9fa;
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+
+/* 날짜 네비게이션 헤더 */
+.date-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.date-navigation button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #672be0; /* 메인 컬러 */
+  cursor: pointer;
+  padding: 0.2rem 0.6rem;
+  transition: background-color 0.2s;
+  border-radius: 4px;
+}
+
+.date-navigation button:hover {
+  background-color: #edf2f7;
+}
+
+#current-date-display {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+/* 주간 달력 가로 그리드 (월~일 7열 분할) */
+.weekly-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+/* 개별 날짜 선택 버튼 박스 */
+.day-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background-color: #ffffff;
+  border: 1px solid #edf2f7;
+}
+
+.day-item:hover {
+  background-color: #f1f3f5;
+}
+
+/* 요일 텍스트 */
+.day-label {
+  font-size: 0.75rem;
+  color: #a0aec0;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+/* 일자 숫자 */
+.day-number {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2d3748;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+/* Todo 개수 배지 */
+.todo-count-badge {
+  font-size: 0.7rem;
+  color: #718096;
+  margin-top: 4px;
+  background-color: #edf2f7;
+  padding: 1px 5px;
+  border-radius: 10px;
+  min-width: 16px;
+}
+
+/* [조건 반영] 오늘 날짜 커스텀 스타일 테두리 처리 */
+.day-item.today {
+  border: 1px solid #672be0;
+}
+.day-item.today .day-number {
+  color: #672be0;
+}
+
+/* 활성화(클릭)된 선택 날짜 스타일 변경 */
+.day-item.selected {
+  background-color: #672be0;
+  border-color: #672be0;
+}
+.day-item.selected .day-label,
+.day-item.selected .day-number {
+  color: #ffffff;
+}
+.day-item.selected .todo-count-badge {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+h1 {
+  color: #1a1a1a;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* 입력 창 및 추가 버튼 영역 */
+.input-container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+#todo-input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#todo-input:focus {
+  border-color: #672be0;
+}
+
+#add-btn {
+  padding: 0.8rem 1.2rem;
+  background-color: #672be0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+#add-btn:hover {
+  opacity: 0.9;
+}
+
+/* 필터링 탭 스타일 */
+.tab-container {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #edf2f7;
+  padding-bottom: 8px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 0.6rem 0;
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #a0aec0;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.tab-btn:hover {
+  color: #4a5568;
+}
+
+.tab-btn.active {
+  color: #672be0;
+  font-weight: 600;
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #672be0;
+}
+
+/* 할 일 리스트 스타일 */
+#todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  background-color: #fdfdfd;
+  border: 1px solid #edf2f7;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.todo-item.completed {
+  background-color: #f8f9fa;
+}
+
+.todo-text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: #2d3748;
+  word-break: break-all;
+  margin-right: 10px;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #a0aec0;
+}
+
+.btn-group {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-group button {
+  padding: 0.4rem 0.6rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  background-color: #edf2f7;
+  color: #4a5568;
+  transition: all 0.2s;
+}
+
+.complete-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.todo-item.completed .complete-btn {
+  background-color: #672be0;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.delete-btn:hover {
+  background-color: #fed7d7;
+  color: #e53e3e;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #672be0;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  outline: none;
+  margin-right: 10px;
+}
